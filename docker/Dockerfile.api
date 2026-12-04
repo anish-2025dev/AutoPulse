@@ -1,0 +1,54 @@
+# syntax=docker/dockerfile:1
+
+# ==============================================================================
+# Stage 1: Builder - install pinned Python dependencies into an isolated venv
+# ==============================================================================
+FROM python:3.12-slim AS builder
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1 \
+    PIP_DISABLE_PIP_VERSION_CHECK=1
+
+WORKDIR /build
+
+RUN python -m venv /opt/venv
+ENV PATH="/opt/venv/bin:$PATH"
+
+COPY pyproject.toml ./
+RUN pip install --upgrade pip==24.3.1 && \
+    pip install \
+      fastapi==0.115.6 \
+      "uvicorn[standard]==0.32.1" \
+      sqlalchemy==2.0.36 \
+      "psycopg[binary]==3.2.3" \
+      pydantic==2.10.3 \
+      pydantic-settings==2.7.0 \
+      httpx==0.28.1
+
+# ==============================================================================
+# Stage 2: Runtime - minimal non-root image with no build toolchain
+# ==============================================================================
+FROM python:3.12-slim AS runtime
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PATH="/opt/venv/bin:$PATH"
+
+RUN groupadd --gid 10001 appgroup && \
+    useradd --uid 10001 --gid 10001 --create-home --shell /usr/sbin/nologin appuser
+
+WORKDIR /app
+
+COPY --from=builder /opt/venv /opt/venv
+COPY --chown=appuser:appgroup app ./app
+
+USER appuser
+
+EXPOSE 8000
+
+HEALTHCHECK --interval=10s --timeout=3s --start-period=10s --retries=3 \
+    CMD ["python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health/live', timeout=2)"]
+
+# Exec form ensures uvicorn is PID 1 and receives SIGTERM directly for graceful shutdown.
+CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
