@@ -1,0 +1,39 @@
+name: Build and Push to Azure Container Registry
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  REGISTRY: autopulseanish01.azurecr.io
+
+jobs:
+  build-and-push:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository code
+        uses: actions/checkout@v4
+
+      - name: Log in to Azure Container Registry
+        env:
+          ACR_USER: ${{ secrets.ACR_USERNAME }}
+          ACR_PASS: ${{ secrets.ACR_PASSWORD }}
+        run: echo "$ACR_PASS" | docker login "$REGISTRY" -u "$ACR_USER" --password-stdin
+
+      - name: Build and push autopulse-api
+        run: |
+          docker build -f docker/Dockerfile.api \
+            -t "$REGISTRY/autopulse-api:v1" \
+            -t "$REGISTRY/autopulse-api:${{ github.sha }}" .
+          docker push "$REGISTRY/autopulse-api:v1"
+          docker push "$REGISTRY/autopulse-api:${{ github.sha }}"
+
+      - name: Build and push mock-webhook
+        run: |
+          docker build -f docker/Dockerfile.mock-webhook \
+            -t "$REGISTRY/mock-webhook:v1" \
+            -t "$REGISTRY/mock-webhook:${{ github.sha }}" .
+          docker push "$REGISTRY/mock-webhook:v1"
+          docker push "$REGISTRY/mock-webhook:${{ github.sha }}"
