@@ -1,0 +1,209 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [6 0 R 8 0 R 10 0 R] /Count 3 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 7 0 R >>
+endobj
+7 0 obj
+<< /Length 5602 >>
+stream
+BT /F1 8.5 Tf 0.450 0.480 0.520 rg 507.0 24.0 Td (Page 1 of 3) Tj ET
+0.090 0.170 0.300 rg 42.0 746.0 511.0 58.0 re f
+BT /F2 15.0 Tf 1.000 1.000 1.000 rg 56.0 782.0 Td (AutoPulse - Module 1 Guide \(Simple & Project-Focused\)) Tj ET
+BT /F1 9.5 Tf 0.820 0.900 0.980 rg 56.0 763.0 Td (What the project is, what we built in Stage 1, and what we will fix next) Tj ET
+BT /F2 12.0 Tf 0.090 0.300 0.520 rg 42.0 720.0 Td (1. What Is the AutoPulse Project?) Tj ET
+0.90 w 0.760 0.830 0.900 RG 42.0 716.0 m 553.0 716.0 l S
+BT /F1 9.8 Tf 0.140 0.160 0.200 rg 42.0 701.0 Td (Think of an online shopping app. When someone buys something, other systems need to know right away: send an) Tj ET
+BT /F1 9.8 Tf 0.140 0.160 0.200 rg 42.0 687.2 Td (email, update shipping, or post in Slack. Those messages sent from one server to another over HTTP are called) Tj ET
+BT /F1 9.8 Tf 0.140 0.160 0.200 rg 42.0 673.4 Td (webhooks.) Tj ET
+BT /F1 9.8 Tf 0.140 0.160 0.200 rg 42.0 656.6 Td (AutoPulse is the delivery manager in the middle. It receives events \(like 'order.created'\), checks who wants to hear) Tj ET
+BT /F1 9.8 Tf 0.140 0.160 0.200 rg 42.0 642.8 Td (about them \(Rules\), sends the message, and saves a delivery record \(Jobs\). Our main goal is NOT writing a huge app) Tj ET
+BT /F1 9.8 Tf 0.140 0.160 0.200 rg 42.0 629.0 Td (- it is learning real DevOps, Docker, Cloud, Testing, and how to stop systems from crashing under heavy load.) Tj ET
+BT /F2 12.0 Tf 0.090 0.300 0.520 rg 42.0 604.2 Td (2. What We Created for Module 1 \(Stage 1: Working Starter\)) Tj ET
+0.90 w 0.760 0.830 0.900 RG 42.0 600.2 m 553.0 600.2 l S
+BT /F1 9.8 Tf 0.140 0.160 0.200 rg 42.0 585.2 Td (In Module 1, we built 5 Docker containers working together. On purpose, this first version does everything one step at) Tj ET
+BT /F1 9.8 Tf 0.140 0.160 0.200 rg 42.0 571.4 Td (a time while the user waits:) Tj ET
+0.940 0.960 0.990 rg 42.0 501.0 511.0 64.6 re f
+0.110 0.380 0.650 rg 42.0 501.0 3.5 64.6 re f
+BT /F3 8.4 Tf 0.120 0.160 0.240 rg 53.0 552.6 Td (User/curl -> Nginx \(:80\) -> FastAPI API \(:8000\) -> Postgres DB \(:5432\)) Tj ET
+BT /F3 8.4 Tf 0.120 0.160 0.240 rg 53.0 540.2 Td (                                   |) Tj ET
+BT /F3 8.4 Tf 0.120 0.160 0.240 rg 53.0 527.8 Td (                                   +--> Mock Webhook \(:8001\)  [API waits here!]) Tj ET
+BT /F3 8.4 Tf 0.120 0.160 0.240 rg 53.0 515.4 Td (Extra: Redis \(:6379\) is running too, waiting to be used in later modules.) Tj ET
+BT 0.140 0.160 0.200 rg 42.0 490.0 Td /F2 9.8 Tf (* Nginx \(docker/nginx.conf\): ) Tj /F1 9.8 Tf (Front-door receptionist that receives requests on port 80.) Tj ET
+BT 0.140 0.160 0.200 rg 42.0 474.2 Td /F2 9.8 Tf (* FastAPI API \(app/\): ) Tj /F1 9.8 Tf (Saves rules/events/jobs in Postgres and sends webhooks live.) Tj ET
+BT 0.140 0.160 0.200 rg 42.0 458.4 Td /F2 9.8 Tf (* PostgreSQL: ) Tj /F1 9.8 Tf (Database storing our rules, events, and job delivery history.) Tj ET
+BT 0.140 0.160 0.200 rg 42.0 442.6 Td /F2 9.8 Tf (* Mock Webhook \(bots/chaos_bots/flaky_webhook/\): ) Tj /F1 9.8 Tf (Fake partner server we break on purpose.) Tj ET
+BT 0.140 0.160 0.200 rg 42.0 426.8 Td /F2 9.8 Tf (* Redis: ) Tj /F1 9.8 Tf (Started early in Compose for network checks; unused until later modules.) Tj ET
+BT /F2 12.0 Tf 0.090 0.300 0.520 rg 42.0 403.0 Td (3. Weaknesses in Module 1 \(And How Future Modules Cure Them\)) Tj ET
+0.90 w 0.760 0.830 0.900 RG 42.0 399.0 m 553.0 399.0 l S
+BT /F1 9.8 Tf 0.140 0.160 0.200 rg 42.0 384.0 Td (Stage 1 works for 1 user, but it has real weaknesses built in on purpose so we can prove every future improvement) Tj ET
+BT /F1 9.8 Tf 0.140 0.160 0.200 rg 42.0 370.2 Td (with real tests:) Tj ET
+BT 0.140 0.160 0.200 rg 42.0 353.4 Td /F2 9.8 Tf (* 1. API freezes when partners are slow: ) Tj /F1 9.8 Tf (Our API waits for the webhook before answering. 40 slow requests) Tj ET
+BT 0.140 0.160 0.200 rg 52.0 339.6 Td /F1 9.8 Tf (freeze the whole app. -> Cured in Module 7 \(waiting line/queue + background workers\).) Tj ET
+BT 0.140 0.160 0.200 rg 42.0 323.8 Td /F2 9.8 Tf (* 2. Timeout traps & duplicate sends: ) Tj /F1 9.8 Tf (Nginx gives up after 5s \(504 error\), but FastAPI finishes at 8s. If a user) Tj ET
+BT 0.140 0.160 0.200 rg 52.0 310.0 Td /F1 9.8 Tf (clicks retry, the partner gets paid/notified twice! -> Cured in Module 7 \(duplicate-safe keys\).) Tj ET
+BT 0.140 0.160 0.200 rg 42.0 294.2 Td /F2 9.8 Tf (* 3. No auto-retry or traffic protection: ) Tj /F1 9.8 Tf (If a partner crashes or someone floods us, we fail or slow down. -> Cured) Tj ET
+BT 0.140 0.160 0.200 rg 52.0 280.4 Td /F1 9.8 Tf (in Module 7 \(smart wait-and-retry, safety pause switch, rate limits, dead-letter queue\).) Tj ET
+BT 0.140 0.160 0.200 rg 42.0 264.6 Td /F2 9.8 Tf (* 4. Manual testing & risky DB setup: ) Tj /F1 9.8 Tf (We test by hand with curl, and create_all\(\) cannot update tables safely. ->) Tj ET
+BT 0.140 0.160 0.200 rg 52.0 250.8 Td /F1 9.8 Tf (Cured in Module 2 \(automated Pytest suite + Alembic DB migrations\).) Tj ET
+BT 0.140 0.160 0.200 rg 42.0 235.0 Td /F2 9.8 Tf (* 5. No safety checks before GitHub merge: ) Tj /F1 9.8 Tf (Nothing blocks a leaked password or broken code. -> Cured in) Tj ET
+BT 0.140 0.160 0.200 rg 52.0 221.2 Td /F1 9.8 Tf (Module 3 \(GitHub Actions + secret & security scanners\).) Tj ET
+BT 0.140 0.160 0.200 rg 42.0 205.4 Td /F2 9.8 Tf (* 6. Runs only on 1 PC with no live charts: ) Tj /F1 9.8 Tf (We cannot see slowdowns visually. -> Cured in Modules 4-6 \(Azure) Tj ET
+BT 0.140 0.160 0.200 rg 52.0 191.6 Td /F1 9.8 Tf (Cloud, Terraform, Kubernetes, Prometheus & Grafana dashboards\).) Tj ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 9 0 R >>
+endobj
+9 0 obj
+<< /Length 5866 >>
+stream
+BT /F1 8.5 Tf 0.450 0.480 0.520 rg 507.0 24.0 Td (Page 2 of 3) Tj ET
+0.090 0.170 0.300 rg 42.0 766.0 511.0 38.0 re f
+BT /F2 13.0 Tf 1.000 1.000 1.000 rg 56.0 781.0 Td (AutoPulse - What We Learned & Where We Used It \(Part 1\)) Tj ET
+BT /F2 12.0 Tf 0.090 0.300 0.520 rg 42.0 740.0 Td (4. Linux Basics -> Inside Our Containers) Tj ET
+0.90 w 0.760 0.830 0.900 RG 42.0 736.0 m 553.0 736.0 l S
+0.960 0.970 0.990 rg 42.0 621.3 511.0 109.7 re f
+0.110 0.380 0.650 rg 42.0 621.3 3.5 109.7 re f
+BT /F2 10.3 Tf 0.090 0.260 0.450 rg 52.0 719.0 Td (Nice Shutdown vs Force Kill \(SIGTERM vs SIGKILL\)) Tj ET
+BT 0.140 0.160 0.200 rg 52.0 704.9 Td /F2 9.5 Tf (What we understood: ) Tj /F1 9.5 Tf (SIGTERM asks a program politely to finish active requests and close DB connections before) Tj ET
+BT 0.140 0.160 0.200 rg 60.0 691.8 Td /F1 9.5 Tf (exiting. SIGKILL pulls the power plug immediately. Also, inside Docker, the main app must be PID 1 \(not wrapped) Tj ET
+BT 0.140 0.160 0.200 rg 60.0 678.7 Td /F1 9.5 Tf (in /bin/sh\) or it might miss SIGTERM.) Tj ET
+BT 0.140 0.160 0.200 rg 52.0 665.6 Td /F2 9.5 Tf (Where we used it: ) Tj /F1 9.5 Tf (In docker/Dockerfile.api we used JSON form CMD ["uvicorn", ...] so Python is PID 1. In) Tj ET
+BT 0.140 0.160 0.200 rg 60.0 652.5 Td /F1 9.5 Tf (app/main.py \(lifespan\), when Docker stops the container, FastAPI runs engine.dispose\(\) to close Postgres) Tj ET
+BT 0.140 0.160 0.200 rg 60.0 639.4 Td /F1 9.5 Tf (connections cleanly.) Tj ET
+0.960 0.970 0.990 rg 42.0 537.8 511.0 83.5 re f
+0.110 0.380 0.650 rg 42.0 537.8 3.5 83.5 re f
+BT /F2 10.3 Tf 0.090 0.260 0.450 rg 52.0 609.3 Td (Non-Root User & Listening on 0.0.0.0) Tj ET
+BT 0.140 0.160 0.200 rg 52.0 595.2 Td /F2 9.5 Tf (What we understood: ) Tj /F1 9.5 Tf (Running containers as root \(admin\) is dangerous if someone hacks the app. And binding to) Tj ET
+BT 0.140 0.160 0.200 rg 60.0 582.1 Td /F1 9.5 Tf (127.0.0.1 inside a container blocks other containers from reaching it.) Tj ET
+BT 0.140 0.160 0.200 rg 52.0 569.0 Td /F2 9.5 Tf (Where we used it: ) Tj /F1 9.5 Tf (In docker/Dockerfile.api and Dockerfile.mock-webhook we created non-root 'appuser' \(UID) Tj ET
+BT 0.140 0.160 0.200 rg 60.0 555.9 Td /F1 9.5 Tf (10001\) and started uvicorn with --host 0.0.0.0 so Nginx can reach FastAPI.) Tj ET
+0.960 0.970 0.990 rg 42.0 454.3 511.0 83.5 re f
+0.110 0.380 0.650 rg 42.0 454.3 3.5 83.5 re f
+BT /F2 10.3 Tf 0.090 0.260 0.450 rg 52.0 525.8 Td (Environment Variables \(.env\) vs Hardcoding) Tj ET
+BT 0.140 0.160 0.200 rg 52.0 511.7 Td /F2 9.5 Tf (What we understood: ) Tj /F1 9.5 Tf (Passwords and URLs must never be written inside Python code. Linux does not load .env) Tj ET
+BT 0.140 0.160 0.200 rg 60.0 498.6 Td /F1 9.5 Tf (files automatically - Docker Compose or Python reads them when starting.) Tj ET
+BT 0.140 0.160 0.200 rg 52.0 485.5 Td /F2 9.5 Tf (Where we used it: ) Tj /F1 9.5 Tf (.env.example holds all settings \(DATABASE_URL, WEBHOOK_TIMEOUT_SECONDS\).) Tj ET
+BT 0.140 0.160 0.200 rg 60.0 472.4 Td /F1 9.5 Tf (app/config.py loads them via pydantic-settings so the same Docker image works locally or in Azure.) Tj ET
+BT /F2 12.0 Tf 0.090 0.300 0.520 rg 42.0 436.3 Td (5. FastAPI v1 App -> Inside app/) Tj ET
+0.90 w 0.760 0.830 0.900 RG 42.0 432.3 m 553.0 432.3 l S
+0.960 0.970 0.990 rg 42.0 330.7 511.0 96.6 re f
+0.110 0.380 0.650 rg 42.0 330.7 3.5 96.6 re f
+BT /F2 10.3 Tf 0.090 0.260 0.450 rg 52.0 415.3 Td (Rules, Events & Jobs \(How Data Moves\)) Tj ET
+BT 0.140 0.160 0.200 rg 52.0 401.2 Td /F2 9.5 Tf (What we understood: ) Tj /F1 9.5 Tf (An incoming event is checked with Pydantic \(rejects bad JSON right away\), saved in) Tj ET
+BT 0.140 0.160 0.200 rg 60.0 388.1 Td /F1 9.5 Tf (Postgres, matched against active Rules, and sent to each target URL synchronously.) Tj ET
+BT 0.140 0.160 0.200 rg 52.0 375.0 Td /F2 9.5 Tf (Where we used it: ) Tj /F1 9.5 Tf (app/schemas/webhook.py checks incoming data; app/models/webhook.py defines Rule, Event,) Tj ET
+BT 0.140 0.160 0.200 rg 60.0 361.9 Td /F1 9.5 Tf (and DeliveryJob tables; app/api/events.py + app/services/delivery.py deliver webhooks and save success/failure) Tj ET
+BT 0.140 0.160 0.200 rg 60.0 348.8 Td /F1 9.5 Tf (status; app/api/jobs.py lets us list or replay failed jobs.) Tj ET
+0.960 0.970 0.990 rg 42.0 247.2 511.0 83.5 re f
+0.110 0.380 0.650 rg 42.0 247.2 3.5 83.5 re f
+BT /F2 10.3 Tf 0.090 0.260 0.450 rg 52.0 318.7 Td (Live vs Ready Health Checks) Tj ET
+BT 0.140 0.160 0.200 rg 52.0 304.6 Td /F2 9.5 Tf (What we understood: ) Tj /F1 9.5 Tf ('Is the app running?' is different from 'Is the database reachable?'. If a health check restarts) Tj ET
+BT 0.140 0.160 0.200 rg 60.0 291.5 Td /F1 9.5 Tf (the app whenever the DB hiccups, things get worse.) Tj ET
+BT 0.140 0.160 0.200 rg 52.0 278.4 Td /F2 9.5 Tf (Where we used it: ) Tj /F1 9.5 Tf (app/api/health.py has /health/live \(always returns 200 if Python is alive\) and /health/ready \(runs) Tj ET
+BT 0.140 0.160 0.200 rg 60.0 265.3 Td /F1 9.5 Tf (SELECT 1 on Postgres and returns 503 if Postgres is down\).) Tj ET
+0.960 0.970 0.990 rg 42.0 163.7 511.0 83.5 re f
+0.110 0.380 0.650 rg 42.0 163.7 3.5 83.5 re f
+BT /F2 10.3 Tf 0.090 0.260 0.450 rg 52.0 235.2 Td (Database Pool & Tracking Logs \(request_id\)) Tj ET
+BT 0.140 0.160 0.200 rg 52.0 221.1 Td /F2 9.5 Tf (What we understood: ) Tj /F1 9.5 Tf (Opening a brand-new DB connection on every click is slow, so we reuse a small pool. Adding) Tj ET
+BT 0.140 0.160 0.200 rg 60.0 208.0 Td /F1 9.5 Tf (a unique ID to every request lets us trace one call across logs.) Tj ET
+BT 0.140 0.160 0.200 rg 52.0 194.9 Td /F2 9.5 Tf (Where we used it: ) Tj /F1 9.5 Tf (app/database.py reuses 5-15 Postgres connections, tests stale ones \(pool_pre_ping=True\), and) Tj ET
+BT 0.140 0.160 0.200 rg 60.0 181.8 Td /F1 9.5 Tf (always closes sessions in 'finally'. app/core/logging.py prints JSON logs with request_id.) Tj ET
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 11 0 R >>
+endobj
+11 0 obj
+<< /Length 6127 >>
+stream
+BT /F1 8.5 Tf 0.450 0.480 0.520 rg 507.0 24.0 Td (Page 3 of 3) Tj ET
+0.090 0.170 0.300 rg 42.0 766.0 511.0 38.0 re f
+BT /F2 13.0 Tf 1.000 1.000 1.000 rg 56.0 781.0 Td (AutoPulse - What We Learned & Where We Used It \(Part 2\)) Tj ET
+BT /F2 12.0 Tf 0.090 0.300 0.520 rg 42.0 740.0 Td (6. Mock Partner & Reverse Proxy -> Inside bots/ and docker/) Tj ET
+0.90 w 0.760 0.830 0.900 RG 42.0 736.0 m 553.0 736.0 l S
+0.960 0.970 0.990 rg 42.0 647.5 511.0 83.5 re f
+0.110 0.380 0.650 rg 42.0 647.5 3.5 83.5 re f
+BT /F2 10.3 Tf 0.090 0.260 0.450 rg 52.0 719.0 Td (Mock Flaky Webhook \(Safe Practice Target\)) Tj ET
+BT 0.140 0.160 0.200 rg 52.0 704.9 Td /F2 9.5 Tf (What we understood: ) Tj /F1 9.5 Tf (We cannot break real services like Stripe to test failures. We need a fake target that can act) Tj ET
+BT 0.140 0.160 0.200 rg 60.0 691.8 Td /F1 9.5 Tf (healthy \(200\), broken \(500\), rate-limited \(429\), slow \(8s\), stuck, or cut the wire.) Tj ET
+BT 0.140 0.160 0.200 rg 52.0 678.7 Td /F2 9.5 Tf (Where we used it: ) Tj /F1 9.5 Tf (bots/chaos_bots/flaky_webhook/main.py runs on port 8001. Calling POST /admin/config lets us) Tj ET
+BT 0.140 0.160 0.200 rg 60.0 665.6 Td /F1 9.5 Tf (flip between 'ok', 'error_500', 'rate_limit', 'timeout', 'drop', or delay_ms live.) Tj ET
+0.960 0.970 0.990 rg 42.0 550.9 511.0 96.6 re f
+0.110 0.380 0.650 rg 42.0 550.9 3.5 96.6 re f
+BT /F2 10.3 Tf 0.090 0.260 0.450 rg 52.0 635.5 Td (Nginx Reverse Proxy \(Front Door & the 504 Trap\)) Tj ET
+BT 0.140 0.160 0.200 rg 52.0 621.4 Td /F2 9.5 Tf (What we understood: ) Tj /F1 9.5 Tf (Nginx stands in front of Python. It collects slow user uploads first, stamps tracking headers) Tj ET
+BT 0.140 0.160 0.200 rg 60.0 608.3 Td /F1 9.5 Tf (\(X-Forwarded-For, X-Request-ID\), and enforces a 5-second read timeout.) Tj ET
+BT 0.140 0.160 0.200 rg 52.0 595.2 Td /F2 9.5 Tf (Where we used it: ) Tj /F1 9.5 Tf (docker/nginx.conf listens on port 80 and forwards to autopulse-api:8000. We set) Tj ET
+BT 0.140 0.160 0.200 rg 60.0 582.1 Td /F1 9.5 Tf (proxy_read_timeout 5s on purpose so an 8s webhook causes a 504 error in Lab 1. We also added 'resolver) Tj ET
+BT 0.140 0.160 0.200 rg 60.0 569.0 Td /F1 9.5 Tf (127.0.0.11' so Nginx never sticks to an old IP if the API restarts.) Tj ET
+0.960 0.970 0.990 rg 42.0 454.3 511.0 96.6 re f
+0.110 0.380 0.650 rg 42.0 454.3 3.5 96.6 re f
+BT /F2 10.3 Tf 0.090 0.260 0.450 rg 52.0 538.9 Td (Multi-Stage Docker & Compose Networking) Tj ET
+BT 0.140 0.160 0.200 rg 52.0 524.8 Td /F2 9.5 Tf (What we understood: ) Tj /F1 9.5 Tf (A 2-stage Dockerfile builds libraries in Stage 1 and copies only clean runtime files to Stage 2) Tj ET
+BT 0.140 0.160 0.200 rg 60.0 511.7 Td /F1 9.5 Tf (\(smaller & safer\). Containers find each other by service name, not localhost.) Tj ET
+BT 0.140 0.160 0.200 rg 52.0 498.6 Td /F2 9.5 Tf (Where we used it: ) Tj /F1 9.5 Tf (docker/Dockerfile.api builds /opt/venv in 'builder' then copies it to 'runtime'.) Tj ET
+BT 0.140 0.160 0.200 rg 60.0 485.5 Td /F1 9.5 Tf (docker/docker-compose.yml puts all 5 containers on 'autopulse-net', waits for healthy DB \(depends_on:) Tj ET
+BT 0.140 0.160 0.200 rg 60.0 472.4 Td /F1 9.5 Tf (service_healthy\), limits CPU/RAM, and saves DB files in 'postgres_data'.) Tj ET
+BT /F2 12.0 Tf 0.090 0.300 0.520 rg 42.0 436.3 Td (7. Run Stage 1 on Your Computer & Break It \(Labs 1 & 2\)) Tj ET
+0.90 w 0.760 0.830 0.900 RG 42.0 432.3 m 553.0 432.3 l S
+BT /F1 9.8 Tf 0.140 0.160 0.200 rg 42.0 417.3 Td (Run these commands in your project folder \(with Docker Desktop running\):) Tj ET
+0.940 0.960 0.990 rg 42.0 150.8 511.0 260.7 re f
+0.110 0.380 0.650 rg 42.0 150.8 3.5 260.7 re f
+BT /F3 7.7 Tf 0.120 0.160 0.240 rg 53.0 398.5 Td (# 1. Copy settings and start all 5 containers) Tj ET
+BT /F3 7.7 Tf 0.120 0.160 0.240 rg 53.0 386.8 Td (cp .env.example .env) Tj ET
+BT /F3 7.7 Tf 0.120 0.160 0.240 rg 53.0 375.1 Td (docker compose -f docker/docker-compose.yml --env-file .env up --build -d) Tj ET
+BT /F3 7.7 Tf 0.120 0.160 0.240 rg 53.0 363.4 Td () Tj ET
+BT /F3 7.7 Tf 0.120 0.160 0.240 rg 53.0 351.7 Td (# 2. Add a rule and send a normal event \(should succeed quickly\)) Tj ET
+BT /F3 7.7 Tf 0.120 0.160 0.240 rg 53.0 340.0 Td (curl -s -X POST http://localhost/rules -H "Content-Type: application/json" \\) Tj ET
+BT /F3 7.7 Tf 0.120 0.160 0.240 rg 53.0 328.3 Td (  -d '{"name":"orders","event_type":"order.created","target_url":"http://mock-webhook:8001/webhook"}') Tj ET
+BT /F3 7.7 Tf 0.120 0.160 0.240 rg 53.0 316.6 Td (curl -s -X POST http://localhost/events -H "Content-Type: application/json" \\) Tj ET
+BT /F3 7.7 Tf 0.120 0.160 0.240 rg 53.0 304.9 Td (  -d '{"event_type":"order.created","source":"shop","payload":{"id":1}}') Tj ET
+BT /F3 7.7 Tf 0.120 0.160 0.240 rg 53.0 293.2 Td () Tj ET
+BT /F3 7.7 Tf 0.120 0.160 0.240 rg 53.0 281.5 Td (# 3. Lab 1 \(504 Trap\): Make webhook slow \(8s\), send event, check logs & /jobs) Tj ET
+BT /F3 7.7 Tf 0.120 0.160 0.240 rg 53.0 269.8 Td (curl -s -X POST http://localhost:8001/admin/config -H "Content-Type: application/json" \\) Tj ET
+BT /F3 7.7 Tf 0.120 0.160 0.240 rg 53.0 258.1 Td (  -d '{"mode":"ok","delay_ms":8000}') Tj ET
+BT /F3 7.7 Tf 0.120 0.160 0.240 rg 53.0 246.4 Td (curl -i -X POST http://localhost/events -H "Content-Type: application/json" \\) Tj ET
+BT /F3 7.7 Tf 0.120 0.160 0.240 rg 53.0 234.7 Td (  -H "X-Request-ID: my-test-1" -d '{"event_type":"order.created","source":"lab1","payload":{}}') Tj ET
+BT /F3 7.7 Tf 0.120 0.160 0.240 rg 53.0 223.0 Td (curl -s http://localhost/jobs   # Even after Nginx gave 504 at 5s, job succeeded at 8s!) Tj ET
+BT /F3 7.7 Tf 0.120 0.160 0.240 rg 53.0 211.3 Td () Tj ET
+BT /F3 7.7 Tf 0.120 0.160 0.240 rg 53.0 199.6 Td (# 4. Lab 2 \(DB Down\): Stop Postgres, compare /health/live \(200\) vs /health/ready \(503\)) Tj ET
+BT /F3 7.7 Tf 0.120 0.160 0.240 rg 53.0 187.9 Td (docker compose -f docker/docker-compose.yml stop postgres) Tj ET
+BT /F3 7.7 Tf 0.120 0.160 0.240 rg 53.0 176.2 Td (curl -i http://localhost/health/live && curl -i http://localhost/health/ready) Tj ET
+BT /F3 7.7 Tf 0.120 0.160 0.240 rg 53.0 164.5 Td (docker compose -f docker/docker-compose.yml start postgres) Tj ET
+endstream
+endobj
+xref
+0 12
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000134 00000 n 
+0000000231 00000 n 
+0000000333 00000 n 
+0000000428 00000 n 
+0000000574 00000 n 
+0000006227 00000 n 
+0000006373 00000 n 
+0000012290 00000 n 
+0000012438 00000 n 
+trailer
+<< /Size 12 /Root 1 0 R >>
+startxref
+18617
+%%EOF
