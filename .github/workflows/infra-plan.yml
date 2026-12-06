@@ -1,0 +1,65 @@
+name: Infrastructure Plan & IaC Security Check
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "infra/**"
+      - ".github/workflows/infra-plan.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  iac-checks:
+    name: Terraform Format, Validate & IaC Security Scan
+    # Never expose privileged plan steps to untrusted fork pull requests.
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check if Terraform files exist
+        id: check_tf
+        run: |
+          if [ -d "infra" ] && find infra -name "*.tf" | grep -q .; then
+            echo "has_tf=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_tf=false" >> "$GITHUB_OUTPUT"
+            echo "No Terraform files in infra/ yet (added in Module 4)."
+          fi
+
+      - name: Setup Terraform
+        if: steps.check_tf.outputs.has_tf == 'true'
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "1.9.8"
+
+      - name: Terraform fmt & validate
+        if: steps.check_tf.outputs.has_tf == 'true'
+        run: |
+          terraform fmt -check -recursive infra
+          for env_dir in infra/bootstrap infra/environments/*; do
+            if [ -d "$env_dir" ] && find "$env_dir" -maxdepth 1 -name "*.tf" | grep -q .; then
+              terraform -chdir="$env_dir" init -backend=false
+              terraform -chdir="$env_dir" validate
+            fi
+          done
+
+      - name: IaC security scan with Trivy Config
+        if: steps.check_tf.outputs.has_tf == 'true'
+        uses: aquasecurity/trivy-action@0.28.0
+        with:
+          scan-type: config
+          scan-ref: infra
+          severity: HIGH,CRITICAL
+          exit-code: "1"
+
+      - name: IaC security scan with Checkov
+        if: steps.check_tf.outputs.has_tf == 'true'
+        run: |
+          pip install -q checkov==3.2.340
+          checkov -d infra --framework terraform --compact --quiet

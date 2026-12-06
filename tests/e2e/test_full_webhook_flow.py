@@ -14,7 +14,7 @@ def test_full_event_delivery_failure_and_replay() -> None:
     """Verify success delivery, 500 failure tracking, recovery, and manual replay end-to-end."""
     api_url = get_api_base_url()
     mock_url = get_mock_webhook_base_url()
-    # Inside Docker Compose, API reaches mock-webhook via service DNS; externally they may share localhost.
+    # Inside Compose, API uses service DNS; externally both may share localhost.
     webhook_target = os.getenv("E2E_WEBHOOK_TARGET_URL", f"{mock_url}/webhook")
 
     unique = uuid.uuid4().hex[:8]

@@ -1,6 +1,7 @@
 """Shared environment helpers and fixtures for AutoPulse test layers."""
 
 import os
+from collections.abc import Generator
 
 import pytest
 from sqlalchemy import create_engine
@@ -40,7 +41,7 @@ def get_mock_webhook_base_url() -> str:
 
 
 @pytest.fixture
-def pg_session() -> Session:
+def pg_session() -> Generator[Session, None, None]:
     """Provide a PostgreSQL session wrapped in a rolled-back transaction per test."""
     url = get_test_database_url()
     engine = create_engine(url, pool_pre_ping=True)

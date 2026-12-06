@@ -7,16 +7,20 @@ import os
 import sys
 from collections.abc import AsyncIterator
 from datetime import UTC, datetime
-from typing import Any, Literal
+from typing import Any, Literal, cast
 
 from fastapi import FastAPI, Query, Request, Response
 from fastapi.responses import JSONResponse, StreamingResponse
 from pydantic import BaseModel, Field
 
+_LOG_FORMAT = (
+    '{"timestamp": "%(asctime)s", "level": "%(levelname)s", '
+    '"logger": "%(name)s", "message": "%(message)s"}'
+)
 logging.basicConfig(
     stream=sys.stdout,
     level=os.getenv("LOG_LEVEL", "INFO").upper(),
-    format='{"timestamp": "%(asctime)s", "level": "%(levelname)s", "logger": "%(name)s", "message": "%(message)s"}',
+    format=_LOG_FORMAT,
 )
 logger = logging.getLogger("mock-webhook")
 
@@ -32,7 +36,7 @@ class MockConfig(BaseModel):
     delay_ms: int = Field(default=0, ge=0, le=120000)
 
 
-_DEFAULT_MODE: FailureMode = os.getenv("MOCK_WEBHOOK_DEFAULT_MODE", "ok")  # type: ignore[assignment]
+_DEFAULT_MODE = cast(FailureMode, os.getenv("MOCK_WEBHOOK_DEFAULT_MODE", "ok"))
 _DEFAULT_DELAY_MS = int(os.getenv("MOCK_WEBHOOK_DEFAULT_DELAY_MS", "0"))
 _state = MockConfig(mode=_DEFAULT_MODE, delay_ms=_DEFAULT_DELAY_MS)
 _partner_overrides: dict[str, MockConfig] = {}
@@ -57,7 +61,11 @@ def update_config(new_config: MockConfig) -> MockConfig:
     """Dynamically change global fault-injection mode and latency without restarting."""
     _state.mode = new_config.mode
     _state.delay_ms = new_config.delay_ms
-    logger.info("Updated global mock-webhook config: mode=%s delay_ms=%s", _state.mode, _state.delay_ms)
+    logger.info(
+        "Updated global mock-webhook config: mode=%s delay_ms=%s",
+        _state.mode,
+        _state.delay_ms,
+    )
     return _state
 
 

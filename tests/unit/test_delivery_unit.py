@@ -70,7 +70,11 @@ def test_deliver_job_marks_succeeded_on_200(monkeypatch: pytest.MonkeyPatch) -> 
     db = _DummySession()
     event, job = _make_event_and_job()
 
-    result = delivery_module.deliver_job_synchronously(db=db, job=job, event=event)  # type: ignore[arg-type]
+    result = delivery_module.deliver_job_synchronously(
+        db=db,  # type: ignore[arg-type]
+        job=job,
+        event=event,
+    )
     assert result.status == "succeeded"
     assert result.http_status == 200
     assert result.attempt_count == 1

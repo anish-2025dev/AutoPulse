@@ -48,7 +48,7 @@ def test_rule_create_accepts_valid_payload_and_optional_description() -> None:
 def test_rule_create_rejects_invalid_boundaries(bad_payload: dict[str, object]) -> None:
     """Negative and boundary tests for RuleCreate validation."""
     with pytest.raises(ValidationError):
-        RuleCreate(**bad_payload)
+        RuleCreate.model_validate(bad_payload)
 
 
 @pytest.mark.unit
