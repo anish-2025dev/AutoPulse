@@ -13,12 +13,14 @@ from app.schemas.webhook import EventCreate, RuleCreate
 @pytest.mark.unit
 def test_rule_create_accepts_valid_payload_and_optional_description() -> None:
     """Verify RuleCreate accepts valid data including Expand-phase description."""
-    rule = RuleCreate(
-        name="orders-webhook",
-        event_type="order.*",
-        target_url="https://example.com/hook",
-        timeout_seconds=10.0,
-        description="Notifies billing service",
+    rule = RuleCreate.model_validate(
+        {
+            "name": "orders-webhook",
+            "event_type": "order.*",
+            "target_url": "https://example.com/hook",
+            "timeout_seconds": 10.0,
+            "description": "Notifies billing service",
+        }
     )
     assert rule.name == "orders-webhook"
     assert str(rule.target_url) == "https://example.com/hook"

@@ -66,7 +66,7 @@ def test_deliver_job_marks_succeeded_on_200(monkeypatch: pytest.MonkeyPatch) -> 
             assert headers["X-AutoPulse-Job-ID"] == "job-1"
             return _FakeResponse()
 
-    monkeypatch.setattr(delivery_module.httpx, "Client", _FakeClient)
+    monkeypatch.setattr(httpx, "Client", _FakeClient)
     db = _DummySession()
     event, job = _make_event_and_job()
 
@@ -107,7 +107,7 @@ def test_deliver_job_marks_failed_on_non_2xx(
         def post(self, _url: str, json: dict[str, Any], headers: dict[str, str]) -> _FakeResponse:
             return _FakeResponse(status_code)
 
-    monkeypatch.setattr(delivery_module.httpx, "Client", _FakeClient)
+    monkeypatch.setattr(httpx, "Client", _FakeClient)
     event, job = _make_event_and_job()
 
     result = delivery_module.deliver_job_synchronously(
@@ -137,7 +137,7 @@ def test_deliver_job_handles_timeout_exception(monkeypatch: pytest.MonkeyPatch) 
         def post(self, _url: str, json: dict[str, Any], headers: dict[str, str]) -> None:
             raise httpx.ReadTimeout("timed out")
 
-    monkeypatch.setattr(delivery_module.httpx, "Client", _FakeClient)
+    monkeypatch.setattr(httpx, "Client", _FakeClient)
     event, job = _make_event_and_job()
 
     result = delivery_module.deliver_job_synchronously(

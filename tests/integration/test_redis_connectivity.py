@@ -16,4 +16,4 @@ def test_redis_ping_and_roundtrip() -> None:
         assert client.get("autopulse:integration:probe") == "ok"
         client.delete("autopulse:integration:probe")
     finally:
-        client.close()
+        client.close()  # type: ignore[no-untyped-call]
