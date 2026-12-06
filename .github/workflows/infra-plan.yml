@@ -20,7 +20,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Check if Terraform files exist
         id: check_tf
@@ -34,7 +34,7 @@ jobs:
 
       - name: Setup Terraform
         if: steps.check_tf.outputs.has_tf == 'true'
-        uses: hashicorp/setup-terraform@v3
+        uses: hashicorp/setup-terraform@v4
         with:
           terraform_version: "1.9.8"
 
