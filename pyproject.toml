@@ -16,11 +16,13 @@ dependencies = [
     "pydantic==2.10.3",
     "pydantic-settings==2.7.0",
     "httpx==0.28.1",
+    "alembic==1.14.0",
 ]
 
 [project.optional-dependencies]
 dev = [
     "pytest==8.3.4",
+    "redis==5.2.1",
     "ruff==0.8.4",
     "mypy==1.14.0",
 ]
@@ -39,3 +41,13 @@ select = ["E", "F", "I", "UP", "B", "SIM"]
 python_version = "3.12"
 strict = true
 ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+markers = [
+    "unit: isolated logic tests with no external dependencies",
+    "integration: tests requiring real PostgreSQL and Redis",
+    "e2e: full-stack tests across API, database, and mock webhook",
+    "smoke: fast post-deployment health and critical endpoint checks",
+]

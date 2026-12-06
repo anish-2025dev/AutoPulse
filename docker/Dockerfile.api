@@ -24,7 +24,8 @@ RUN pip install --upgrade pip==24.3.1 && \
       "psycopg[binary]==3.2.3" \
       pydantic==2.10.3 \
       pydantic-settings==2.7.0 \
-      httpx==0.28.1
+      httpx==0.28.1 \
+      alembic==1.14.0
 
 # ==============================================================================
 # Stage 2: Runtime - minimal non-root image with no build toolchain
@@ -41,6 +42,8 @@ RUN groupadd --gid 10001 appgroup && \
 WORKDIR /app
 
 COPY --from=builder /opt/venv /opt/venv
+COPY --chown=appuser:appgroup alembic.ini ./
+COPY --chown=appuser:appgroup alembic ./alembic
 COPY --chown=appuser:appgroup app ./app
 
 USER appuser

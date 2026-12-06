@@ -14,6 +14,7 @@ class RuleCreate(BaseModel):
     target_url: AnyHttpUrl
     is_active: bool = True
     timeout_seconds: float | None = Field(default=None, gt=0, le=120)
+    description: str | None = Field(default=None, max_length=255)
 
 
 class RuleResponse(BaseModel):
@@ -27,6 +28,7 @@ class RuleResponse(BaseModel):
     target_url: str
     is_active: bool
     timeout_seconds: float | None
+    description: str | None = None
     created_at: datetime
 
 

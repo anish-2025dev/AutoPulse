@@ -21,6 +21,7 @@ def create_rule(payload: RuleCreate, db: Session = Depends(get_db)) -> Rule:
         target_url=str(payload.target_url),
         is_active=payload.is_active,
         timeout_seconds=payload.timeout_seconds,
+        description=payload.description,
     )
     db.add(rule)
     try:

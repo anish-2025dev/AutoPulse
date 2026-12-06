@@ -16,6 +16,7 @@ class Settings(BaseSettings):
     )
     redis_url: str = "redis://redis:6379/0"
     webhook_timeout_seconds: float = 15.0
+    auto_create_tables: bool = True
 
     model_config = SettingsConfigDict(
         env_file=".env",

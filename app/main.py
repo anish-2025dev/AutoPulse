@@ -30,12 +30,15 @@ async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
         "Starting AutoPulse API",
         extra={"service": settings.app_name, "environment": settings.app_env},
     )
-    try:
-        Base.metadata.create_all(bind=engine)
-        logger.info("Database schema verified")
-    except SQLAlchemyError as exc:
-        logger.exception("Failed to initialize database on startup", extra={"error": str(exc)})
-        raise
+    if settings.auto_create_tables:
+        try:
+            Base.metadata.create_all(bind=engine)
+            logger.info("Database schema verified via auto_create_tables")
+        except SQLAlchemyError as exc:
+            logger.exception("Failed to initialize database on startup", extra={"error": str(exc)})
+            raise
+    else:
+        logger.info("Skipping auto_create_tables (schema managed by Alembic)")
 
     yield
 
